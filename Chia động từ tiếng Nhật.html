@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chia động từ tiếng Nhật</title>
+<meta name="claude:search" content="Trang học cách chia động từ tiếng Nhật bằng tiếng Việt. Chọn một động từ để xem thể ます, て, た, ない, khả năng, ý chí, mệnh lệnh, điều kiện, bị động, sai khiến. Phần thay đổi được tô màu, có chế độ che đáp án để tự ôn.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6fa;--card:#fff;--ink:#17233d;--sub:#56627a;--line:#d5dde9;--ai:#1f4e96;--shu:#c73522}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2e;--card:#18253f;--ink:#eef2fa;--sub:#a5b2ca;--line:#304163;--ai:#8ab4f8;--shu:#ff8a73}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2e;--card:#18253f;--ink:#eef2fa;--sub:#a5b2ca;--line:#304163;--ai:#8ab4f8;--shu:#ff8a73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1{margin:0;font-size:1.7rem;color:var(--ai)}
+h2{font-size:1.15rem;margin:28px 0 8px}
+p{margin:6px 0;color:var(--sub)}
+.jp{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
+button:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.head{margin:22px 0 10px;border-left:6px solid var(--shu);padding-left:14px}
+.head b{font-size:2.4rem;display:block;line-height:1.3}
+.row{display:grid;grid-template-columns:38% 1fr;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 12px}
+.row small{display:block;color:var(--sub);line-height:1.4}
+.row .v{font-size:1.4rem}.v small{font-size:.85rem}
+em{font-style:normal;color:var(--shu);font-weight:700}
+.hide .v{filter:blur(8px)}.hide .show .v{filter:none}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Chia động từ tiếng Nhật <span class="jp">動詞</span></h1>
+<p>Chọn một động từ. Phần <em>màu đỏ</em> là phần thay đổi so với thể từ điển.</p>
+<div id="levels" class="chips" style="margin-bottom:8px"></div>
+<div id="groups" class="chips"></div>
+<input id="q" type="search" placeholder="Tìm: 食べる, たべる, ăn…" aria-label="Tìm động từ" style="width:100%;margin-top:8px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px">
+<div id="verbs" class="chips" style="margin-top:10px;max-height:190px;overflow-y:auto;padding:4px"></div>
+<div class="head jp" id="head"></div>
+<button id="quiz" aria-pressed="false">Che đáp án để tự ôn (chạm từng dòng để mở)</button>
+<div id="table" style="margin-top:10px"></div>
+
+<h2 id="gt"></h2>
+<div id="gram"></div>
+<h2>Mẹo nhớ 3 nhóm</h2>
+<div class="rule"><b>Nhóm 1 (ngũ đoạn):</b> đuôi đổi theo hàng あ・い・う・え・お. Ví dụ <span class="jp">書か・書き・書く・書け・書こう</span>.</div>
+<div class="rule"><b>Nhóm 2 (nhất đoạn):</b> bỏ <span class="jp">る</span> rồi thêm đuôi. Lưu ý <span class="jp">帰る、入る、走る</span> trông giống nhưng thuộc nhóm 1.</div>
+<div class="rule"><b>Nhóm 3 (bất quy tắc):</b> chỉ có <span class="jp">する</span> và <span class="jp">来る</span> (cùng các từ ghép với する).</div>
+<h2>Thể て / た của nhóm 1</h2>
+<div class="rule jp">う・つ・る → って<br>む・ぶ・ぬ → んで<br>く → いて　　ぐ → いで<br>す → して<br>Ngoại lệ: 行く → 行って<br>Thể た: đổi て → た, で → だ</div>
+</main>
+<script>
+// mỗi mục: chữ:cách đọc:nghĩa (để trống cách đọc nếu viết bằng kana)
+const D={N5:[
+"会う:あう:gặp;遊ぶ:あそぶ:chơi;洗う:あらう:rửa;ある::có (đồ vật);歩く:あるく:đi bộ;言う:いう:nói;行く:いく:đi;急ぐ:いそぐ:vội;要る:いる:cần;動く:うごく:chuyển động;歌う:うたう:hát;売る:うる:bán;置く:おく:đặt;送る:おくる:gửi;押す:おす:ấn;思う:おもう:nghĩ;泳ぐ:およぐ:bơi;終わる:おわる:kết thúc;買う:かう:mua;返す:かえす:trả lại;帰る:かえる:về;かかる::mất (thời gian, tiền);書く:かく:viết;貸す:かす:cho mượn;勝つ:かつ:thắng;聞く:きく:nghe, hỏi;切る:きる:cắt;消す:けす:tắt;知る:しる:biết;吸う:すう:hút;住む:すむ:sống ở;座る:すわる:ngồi;出す:だす:đưa ra, nộp;立つ:たつ:đứng;使う:つかう:dùng;着く:つく:đến nơi;作る:つくる:làm, chế tạo;連れて行く:つれていく:dẫn đi;手伝う:てつだう:giúp đỡ;泊まる:とまる:trọ lại;取る:とる:lấy;撮る:とる:chụp;直す:なおす:sửa;なくす::làm mất;習う:ならう:học;なる::trở thành;脱ぐ:ぬぐ:cởi;登る:のぼる:leo;飲む:のむ:uống;乗る:のる:lên xe;入る:はいる:vào;働く:はたらく:làm việc;話す:はなす:nói chuyện;払う:はらう:trả tiền;弾く:ひく:chơi đàn;引く:ひく:kéo;降る:ふる:(mưa) rơi;曲がる:まがる:rẽ;待つ:まつ:đợi;回す:まわす:vặn, xoay;持つ:もつ:cầm, có;もらう::nhận;役に立つ:やくにたつ:có ích;休む:やすむ:nghỉ;呼ぶ:よぶ:gọi;読む:よむ:đọc;分かる:わかる:hiểu;渡る:わたる:băng qua",
+"開ける:あける:mở;あげる::cho, tặng;浴びる:あびる:tắm (vòi sen);いる::có (người, vật);入れる:いれる:cho vào;生まれる:うまれる:sinh ra;起きる:おきる:thức dậy;教える:おしえる:dạy;覚える:おぼえる:nhớ;降りる:おりる:xuống xe;かける::gọi (điện thoại);借りる:かりる:mượn;考える:かんがえる:suy nghĩ;着る:きる:mặc;くれる::cho (mình);閉める:しめる:đóng;調べる:しらべる:tra cứu;食べる:たべる:ăn;足りる:たりる:đủ;疲れる:つかれる:mệt;つける::bật;出かける:でかける:ra ngoài;できる::có thể;出る:でる:ra khỏi;止める:とめる:dừng, đỗ;寝る:ねる:ngủ;乗り換える:のりかえる:đổi tàu xe;始める:はじめる:bắt đầu;負ける:まける:thua;見せる:みせる:cho xem;見る:みる:xem;迎える:むかえる:đón;忘れる:わすれる:quên",
+"する::làm;来る:くる:đến;勉強する:べんきょうする:học;散歩する:さんぽする:đi dạo;買い物する:かいものする:mua sắm;結婚する:けっこんする:kết hôn;見学する:けんがくする:tham quan;研究する:けんきゅうする:nghiên cứu;食事する:しょくじする:dùng bữa;修理する:しゅうりする:sửa chữa;洗濯する:せんたくする:giặt;掃除する:そうじする:dọn dẹp;残業する:ざんぎょうする:làm thêm giờ;出張する:しゅっちょうする:đi công tác;心配する:しんぱいする:lo lắng;説明する:せつめいする:giải thích;持って来る:もってくる:mang đến;連れて来る:つれてくる:dẫn đến"],
+N4:[
+"開く:あく:(cửa) mở;集まる:あつまる:tập trung;謝る:あやまる:xin lỗi;祈る:いのる:cầu nguyện;選ぶ:えらぶ:chọn;行う:おこなう:tiến hành;怒る:おこる:tức giận;落とす:おとす:làm rơi;踊る:おどる:nhảy múa;驚く:おどろく:ngạc nhiên;思い出す:おもいだす:nhớ ra;下ろす:おろす:hạ, rút (tiền);飾る:かざる:trang trí;片づく:かたづく:được dọn gọn;かむ::nhai;通う:かよう:đi lại (học, làm);乾く:かわく:khô;変わる:かわる:thay đổi;頑張る:がんばる:cố gắng;決まる:きまる:được quyết định;曇る:くもる:nhiều mây;叱る:しかる:mắng;閉まる:しまる:(cửa) đóng;進む:すすむ:tiến lên;滑る:すべる:trượt;騒ぐ:さわぐ:làm ồn;触る:さわる:sờ;咲く:さく:nở;誘う:さそう:rủ;頼む:たのむ:nhờ;付く:つく:gắn, dính;続く:つづく:tiếp diễn;包む:つつむ:gói;釣る:つる:câu cá;届く:とどく:được gửi đến;飛ぶ:とぶ:bay;止まる:とまる:dừng lại;直る:なおる:được sửa;治る:なおる:khỏi bệnh;泣く:なく:khóc;笑う:わらう:cười;鳴る:なる:reo, kêu;盗む:ぬすむ:ăn trộm;塗る:ぬる:sơn, bôi;残る:のこる:còn lại;運ぶ:はこぶ:vận chuyển;外す:はずす:tháo ra, rời chỗ;貼る:はる:dán;光る:ひかる:phát sáng;拾う:ひろう:nhặt;吹く:ふく:thổi;踏む:ふむ:giẫm;褒め合う:ほめあう:khen nhau;磨く:みがく:đánh, mài;向かう:むかう:hướng đến;戻る:もどる:quay lại;焼く:やく:nướng;役立つ:やくだつ:giúp ích;やる::làm, cho;揺れる:ゆれる:rung;汚す:よごす:làm bẩn;寄る:よる:ghé qua;喜ぶ:よろこぶ:vui mừng;沸く:わく:sôi;渡す:わたす:trao;割る:わる:làm vỡ",
+"集める:あつめる:thu thập;生きる:いきる:sống;植える:うえる:trồng;受ける:うける:dự (thi), nhận;落ちる:おちる:rơi;折れる:おれる:bị gãy;片づける:かたづける:dọn dẹp;消える:きえる:tắt, biến mất;気をつける:きをつける:chú ý;比べる:くらべる:so sánh;壊れる:こわれる:bị hỏng;下げる:さげる:hạ xuống;育てる:そだてる:nuôi dạy;倒れる:たおれる:đổ, ngã;助ける:たすける:cứu giúp;建てる:たてる:xây;続ける:つづける:tiếp tục;届ける:とどける:giao đến;投げる:なげる:ném;逃げる:にげる:chạy trốn;慣れる:なれる:quen;並べる:ならべる:sắp xếp;冷える:ひえる:lạnh đi;増える:ふえる:tăng lên;褒める:ほめる:khen;間違える:まちがえる:nhầm;まとめる::tổng hợp;見える:みえる:nhìn thấy;聞こえる:きこえる:nghe thấy;焼ける:やける:cháy, chín;辞める:やめる:nghỉ việc;汚れる:よごれる:bị bẩn;割れる:われる:bị vỡ",
+"案内する:あんないする:hướng dẫn;安心する:あんしんする:yên tâm;運転する:うんてんする:lái xe;遠慮する:えんりょする:ngại, xin phép không;出席する:しゅっせきする:tham dự;準備する:じゅんびする:chuẩn bị;招待する:しょうたいする:mời;紹介する:しょうかいする:giới thiệu;相談する:そうだんする:bàn bạc;注意する:ちゅういする:nhắc nhở;遅刻する:ちこくする:đến muộn;入院する:にゅういんする:nhập viện;退院する:たいいんする:ra viện;発明する:はつめいする:phát minh;発見する:はっけんする:phát hiện;輸出する:ゆしゅつする:xuất khẩu;輸入する:ゆにゅうする:nhập khẩu;翻訳する:ほんやくする:biên dịch;予約する:よやくする:đặt trước;利用する:りようする:sử dụng;用意する:よういする:chuẩn bị sẵn"]};
+const V=[];
+for(const l in D)D[l].forEach((s,i)=>s.split(";").forEach(x=>{const [w,k,m]=x.split(":");V.push([w,k||w,i+1,m,l]);}));
+// [mẫu, câu ví dụ, nghĩa]
+const G={N5:[
+["Vます","毎朝六時に起きます。","Sáng nào tôi cũng dậy lúc 6 giờ."],["Vましょう","一緒に帰りましょう。","Cùng về nhé."],["Vませんか","映画を見ませんか。","Đi xem phim không?"],["Vたいです","日本へ行きたいです。","Tôi muốn đi Nhật."],["Vに行く","パンを買いに行きます。","Tôi đi mua bánh mì."],["Vてください","名前を書いてください。","Hãy viết tên."],["Vています","今、本を読んでいます。","Bây giờ tôi đang đọc sách."],["Vてもいいです","写真を撮ってもいいですか。","Tôi chụp ảnh được không?"],["Vてはいけません","ここで泳いではいけません。","Không được bơi ở đây."],["Vてから","手を洗ってから食べます。","Rửa tay rồi mới ăn."],["Vないでください","忘れないでください。","Xin đừng quên."],["Vなければなりません","薬を飲まなければなりません。","Tôi phải uống thuốc."],["Vことができます","漢字を読むことができます。","Tôi đọc được chữ Hán."],["Vたことがあります","富士山に登ったことがあります。","Tôi từng leo núi Phú Sĩ."],["Vたり、Vたりする","日曜日は掃除したり、洗濯したりします。","Chủ nhật tôi dọn dẹp, giặt giũ."],["Vたら","雨が降ったら、行きません。","Nếu mưa thì tôi không đi."]],
+N4:[
+["Vんです","どうして遅れたんですか。","Sao bạn đến muộn vậy?"],["Khả năng","日本語が少し話せます。","Tôi nói được một chút tiếng Nhật."],["Vながら","音楽を聞きながら勉強します。","Vừa nghe nhạc vừa học."],["Vてしまう","財布をなくしてしまいました。","Tôi lỡ làm mất ví rồi."],["Vてあります","壁に地図が貼ってあります。","Trên tường có dán bản đồ."],["Vておく","旅行の前にホテルを予約しておきます。","Đặt khách sạn trước chuyến đi."],["Ý chí + と思う","留学しようと思っています。","Tôi định đi du học."],["Vつもりです","来年、車を買うつもりです。","Năm sau tôi định mua xe."],["Vたほうがいい","早く寝たほうがいいですよ。","Bạn nên ngủ sớm."],["Vば","練習すれば、上手になります。","Nếu luyện tập thì sẽ giỏi."],["Vように","忘れないように、メモします。","Ghi lại để khỏi quên."],["Bị động","先生に褒められました。","Tôi được thầy khen."],["Sai khiến","母は弟に野菜を食べさせます。","Mẹ bắt em trai ăn rau."],["Vてみる","この服を着てみてもいいですか。","Tôi mặc thử áo này được không?"],["Vやすい / にくい","このペンは書きやすいです。","Bút này dễ viết."],["Vすぎる","昨日は食べすぎました。","Hôm qua tôi ăn quá nhiều."],["Vてもらう","友達に手伝ってもらいました。","Tôi được bạn giúp."],["Vところです","今から出かけるところです。","Tôi sắp ra ngoài."]]};
+const F=[["Từ điển","辞書形"],["Lịch sự (ます)","ます形"],["Thể て","て形"],["Quá khứ (た)","た形"],["Phủ định (ない)","ない形"],["Khả năng: có thể","可能形"],["Ý chí: cùng… nào","意向形"],["Mệnh lệnh","命令形"],["Điều kiện: nếu","ば形"],["Bị động","受身形"],["Sai khiến: cho/bắt","使役形"]];
+const R={う:"わいえお",く:"かきけこ",ぐ:"がぎげご",す:"さしせそ",つ:"たちてと",ぬ:"なにねの",ぶ:"ばびべぼ",む:"まみめも",る:"らりれろ"};
+function conj(w,g,kana){
+  if(g===1){
+    const s=w.slice(0,-1),e=w.slice(-1),[a,i,ee,o]=R[e];
+    let te="うつる".includes(e)?"って":"むぶぬ".includes(e)?"んで":e==="く"?"いて":e==="ぐ"?"いで":"して";
+    if(w.endsWith("行く")||w.endsWith("いく"))te="って";
+    const ta=te.slice(0,-1)+(te.endsWith("で")?"だ":"た");
+    return [w,s+i+"ます",s+te,s+ta,s+a+"ない",s+ee+"る",s+o+"う",s+ee,s+ee+"ば",s+a+"れる",s+a+"せる"];
+  }
+  if(g===2){const s=w.slice(0,-1);return [w,...["ます","て","た","ない","られる","よう","ろ","れば","られる","させる"].map(x=>s+x)];}
+  const s=w.slice(0,-2);
+  if(w.endsWith("する"))return [w,...["します","して","した","しない","できる","しよう","しろ","すれば","される","させる"].map(x=>s+x)];
+  const k=["き","き","き","こ","こ","こ","こ","く","こ","こ"],t=["ます","て","た","ない","られる","よう","い","れば","られる","させる"];
+  return [w,...t.map((x,n)=>s+(kana?k[n]:"来")+x)];
+}
+function mark(x,base){let n=0;while(n<x.length&&x[n]===base[n])n++;return x.slice(0,n)+(n<x.length?"<em>"+x.slice(n)+"</em>":"");}
+const $=id=>document.getElementById(id);
+let level="N5",group=1,cur=0;
+function forms(w,g,kana){
+  const a=conj(w,g,kana);
+  if(w==="ある"){a[4]="ない";[5,6,7,9,10].forEach(n=>a[n]="—");}
+  if(w==="くれる")a[7]="くれ";
+  return a;
+}
+function list(){
+  const q=$("q").value.trim().toLowerCase();
+  $("verbs").innerHTML=V.map((v,n)=>v[4]===level&&(q?(v[0]+" "+v[1]+" "+v[3]).toLowerCase().includes(q):v[2]===group)?`<button class="jp" data-v="${n}" aria-pressed="${n===cur}">${v[0]}</button>`:"").join("")||"<p>Không tìm thấy. Thử trình độ kia hoặc từ khác.</p>";
+}
+function draw(){
+  $("groups").innerHTML=[1,2,3].map(g=>`<button data-g="${g}" aria-pressed="${g===group}">Nhóm ${g}</button>`).join("");
+  $("levels").innerHTML=["N5","N4"].map(l=>`<button data-l="${l}" aria-pressed="${l===level}">${l}</button>`).join("");
+  list();
+  $("gt").textContent="Ví dụ ngữ pháp "+level;
+  $("gram").innerHTML=G[level].map(x=>`<div class="rule"><b>${x[0]}</b><div class="jp" style="font-size:1.15rem">${x[1]}</div><p>${x[2]}</p></div>`).join("");
+  const [w,k,g,m]=V[cur];
+  $("head").innerHTML=`<b>${w}</b>${k} · ${m} (nhóm ${g})`;
+  const a=forms(w,g,false),b=forms(k,g,true);
+  $("table").innerHTML=F.map((f,n)=>`<button class="row"><span>${f[0]}<small class="jp">${f[1]}</small></span><span class="v jp">${mark(a[n],w)}<small>${b[n]}</small></span></button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l||b.dataset.g){level=b.dataset.l||level;group=+b.dataset.g||group;$("q").value="";cur=V.findIndex(v=>v[2]===group&&v[4]===level);draw();}
+  else if(b.dataset.v){cur=+b.dataset.v;draw();}
+  else if(b.id==="quiz"){const on=$("table").classList.toggle("hide");b.setAttribute("aria-pressed",on);draw();}
+  else b.classList.toggle("show");
+});
+$("q").addEventListener("input",list);
+draw();
+</script>
+</body>
+</html>
